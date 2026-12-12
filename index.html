@@ -4085,9 +4085,11 @@ function campusGame(THREE,scene,camera,controls,world,insideRing,campusOutline,l
   function drawMini(){
     const c=mini.getContext('2d');c.fillStyle='#368ba5';c.fillRect(0,0,240,240);
     c.drawImage(atlas,640+pos.x*10-70,738+pos.z*10-70,140,140,0,0,240,240);
-    const target=deliveryPlaces[deliveryMission.carrying?deliveryMission.to:deliveryMission.from].position;
-    const tx=THREE.MathUtils.clamp(120+(target.x-pos.x)*240/14,14,226),tz=THREE.MathUtils.clamp(120+(target.z-pos.z)*240/14,14,226);
-    c.beginPath();c.arc(tx,tz,7,0,Math.PI*2);c.fillStyle='#f9dd78';c.fill();c.strokeStyle='#24343f';c.lineWidth=2;c.stroke();
+    if(deliveryMission){
+      const target=deliveryPlaces[deliveryMission.carrying?deliveryMission.to:deliveryMission.from].position;
+      const tx=THREE.MathUtils.clamp(120+(target.x-pos.x)*240/14,14,226),tz=THREE.MathUtils.clamp(120+(target.z-pos.z)*240/14,14,226);
+      c.beginPath();c.arc(tx,tz,7,0,Math.PI*2);c.fillStyle='#f9dd78';c.fill();c.strokeStyle='#24343f';c.lineWidth=2;c.stroke();
+    }
     c.save();c.translate(120,120);c.rotate(Math.PI-player.body.rotation.y);
     c.beginPath();c.moveTo(0,-11);c.lineTo(8,8);c.lineTo(0,5);c.lineTo(-8,8);c.closePath();c.fillStyle='#ba503a';c.fill();c.strokeStyle='white';c.lineWidth=2;c.stroke();c.restore();
   }
